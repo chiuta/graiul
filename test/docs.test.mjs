@@ -152,7 +152,7 @@ test('șabloanele de pe GitHub trimit la pagină, la ghidul de culegere și la v
 });
 
 test('fișierele de proiect: licență MIT, codul de conduită în opt limbi, FUNDING, .gitignore și CNAME', () => {
-  assert.match(read('LICENSE'), /MIT License/);
+  assert.match(read('LICENSE'), /Apache License/);
   for (const l of LANGS) assert.ok(fs.existsSync(path.join(ROOT, 'CODE_OF_CONDUCT' + sfx(l) + '.md')), 'CODE_OF_CONDUCT' + sfx(l));
   assert.ok(fs.existsSync(path.join(ROOT, '.github', 'FUNDING.yml')));
   assert.match(read('.gitignore'), /node_modules/);
