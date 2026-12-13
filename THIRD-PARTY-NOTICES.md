@@ -9,4 +9,4 @@ The folklore content in `data/items/` is **not** relicensed by this repository's
 | Nine Romanian proverbs in `data/items/` whose `license` field is `CC-BY-SA-4.0`: the English equivalents taken from Wikiquote, "Romanian proverbs" | Wikiquote contributors | CC-BY-SA-4.0 | https://en.wikiquote.org/wiki/Romanian_proverbs |
 | One item marked `public-domain` | see its `source` and `source_url` fields | public domain | see the item |
 
-Contributors who add items state the licence in the `license` field (`public-domain`, `CC0-1.0`, `CC-BY-SA-4.0`, or `MIT` for earlier entries); an item without that field follows the repository's code licence (Apache-2.0).
+Contributors who add items state the licence in the `license` field (`public-domain`, `CC0-1.0`, `CC-BY-SA-4.0`, or `MIT`, as the schema allows); an item without that field follows the repository's code licence (Apache-2.0).
