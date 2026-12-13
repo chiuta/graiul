@@ -10,7 +10,7 @@ To put what you collected into the archive, follow `contributor-guide.md`.
 
 - Say who you are and what GRAIUL is: an open archive, on the web, that anyone can read and copy.
 - Say what will be published: the text, the region and the county, the source line (“told by …”) and, if the person agrees, their name.
-- Say under which licence: the code is MIT; an entry can state `public-domain`, `CC0-1.0` or `CC-BY-SA-4.0`; if it states nothing, it is under the same licence as the repository. Ask the person whether they accept it.
+- Say under which licence: the code is Apache-2.0; an entry can state `public-domain`, `CC0-1.0` or `CC-BY-SA-4.0`; if it states nothing, it is under the same licence as the repository. Ask the person whether they accept it.
 - Say that they can say no, can stop, can ask you to leave something out, and can ask to stay unnamed, now or later.
 
 ## 2. Writing it down

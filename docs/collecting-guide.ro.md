@@ -10,7 +10,7 @@ Ca să pui în arhivă ce ai cules, urmează `contributor-guide.ro.md`.
 
 - Spune cine ești și ce este GRAIUL: o arhivă deschisă, pe web, pe care oricine o poate citi și copia.
 - Spune ce se va publica: textul, regiunea și județul, rândul cu sursa („spus de …”) și, dacă persoana este de acord, numele ei.
-- Spune sub ce licență: codul este MIT; o intrare poate declara `public-domain`, `CC0-1.0` sau `CC-BY-SA-4.0`; dacă nu declară nimic, are aceeași licență ca depozitul. Întreab-o dacă o acceptă.
+- Spune sub ce licență: codul este Apache-2.0; o intrare poate declara `public-domain`, `CC0-1.0` sau `CC-BY-SA-4.0`; dacă nu declară nimic, are aceeași licență ca depozitul. Întreab-o dacă o acceptă.
 - Spune că poate refuza, poate opri, poate cere să lași ceva deoparte și poate cere să rămână nenumită, acum sau mai târziu.
 
 ## 2. Cum notezi
