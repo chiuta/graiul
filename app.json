@@ -15,8 +15,8 @@
   "storageKeys": [
     "graiul.state"
   ],
-  "sizeBytes": 519699,
-  "sha256": "8e3b68ac7fdadd64ec09a75118e2b230a8f0ad5d3f4b1143d87b86995e6871fc",
+  "sizeBytes": 522137,
+  "sha256": "b3d28ac98a98f121e654efd39052c04efc2ab09c5a5162ea91f566dd749e54ab",
   "csp": {
     "present": true,
     "directives": {
