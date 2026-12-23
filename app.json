@@ -15,13 +15,13 @@
   "storageKeys": [
     "graiul.state"
   ],
-  "sizeBytes": 522137,
-  "sha256": "b3d28ac98a98f121e654efd39052c04efc2ab09c5a5162ea91f566dd749e54ab",
+  "sizeBytes": 522130,
+  "sha256": "5557250ca15ddb67cfb012cdc82df04be95b5ca42eee09b6b19c2c590a9c85d3",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×7",
+      "script-src": "sha256×8",
       "style-src": "sha256×3",
       "img-src": "'self' data:",
       "base-uri": "'none'",
