@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "graiul",
   "name": "GRAIUL — An open archive of folklore: proverbs, charms, riddles and carols, each with region and source",
-  "version": "0.2.1",
-  "updated": "2026-11-22",
+  "version": "0.3.0",
+  "updated": "2026-12-26",
   "description": "An open archive of folklore: proverbs, charms, riddles and carols, each with region and source",
   "egress": [],
   "permissions": [
@@ -15,8 +15,8 @@
   "storageKeys": [
     "graiul.state"
   ],
-  "sizeBytes": 522130,
-  "sha256": "5557250ca15ddb67cfb012cdc82df04be95b5ca42eee09b6b19c2c590a9c85d3",
+  "sizeBytes": 524130,
+  "sha256": "26f0ab0ffc33013cd7c5de92d720c985c22f24857ea4bb68cab562389eebffc8",
   "csp": {
     "present": true,
     "directives": {
