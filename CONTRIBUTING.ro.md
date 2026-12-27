@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · **Română** · [Français](CONTRIBUTING.fr.md) · [Italiano](CONTRIBUTING.it.md) · [Español](CONTRIBUTING.es.md) · [Português](CONTRIBUTING.pt.md) · [Deutsch](CONTRIBUTING.de.md) · [Magyar](CONTRIBUTING.hu.md)
 
-Versiune: 0.3.0 · Ultima actualizare: 2026-12-26
+Versiune: 0.3.1 · Ultima actualizare: 2026-12-27
 
 1. Fă fork acestui depozit.
 2. Copiază `data/items/example.json` în `data/items/` și editează-l.

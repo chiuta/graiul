@@ -2,7 +2,7 @@
 
 [English](CONTRIBUTING.md) · [Română](CONTRIBUTING.ro.md) · [Français](CONTRIBUTING.fr.md) · [Italiano](CONTRIBUTING.it.md) · [Español](CONTRIBUTING.es.md) · [Português](CONTRIBUTING.pt.md) · **Deutsch** · [Magyar](CONTRIBUTING.hu.md)
 
-Version: 0.3.0 · Letzte Aktualisierung: 2026-12-26
+Version: 0.3.1 · Letzte Aktualisierung: 2026-12-27
 
 1. Forke dieses Repository.
 2. Kopiere `data/items/example.json` nach `data/items/` und bearbeite die Datei.
