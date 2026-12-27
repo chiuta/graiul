@@ -139,8 +139,8 @@ function fit(v, n) { return typeof v === 'string' && v.length <= n ? v : ''; }
 function newDraft() {
   var l = S.last;
   return { type: TYPES.indexOf(l.type) >= 0 ? l.type : 'proverb', lang: /^[a-z]{2,3}$/.test(l.lang) ? l.lang : 'ro', text: '', region: fit(l.region, LIMITS.region), county: COUNTY_NAME[l.county] ? l.county : '', translations: '', answer: '', purpose: '', notes: '',
-    source: fit(l.source, LIMITS.source), source_url: fit(l.source_url, LIMITS.url), license: LICENSES.indexOf(l.license) >= 0 ? l.license : '', consent: CONSENTS.indexOf(l.consent) >= 0 ? l.consent : '', collector: fit(l.collector, LIMITS.collector),
-    status: STATUSES.indexOf(l.status) >= 0 ? l.status : 'draft', reviewed_by: fit(l.reviewed_by, LIMITS.reviewed_by), bulk: '', bulkLang: 'en' };
+    source: fit(l.source, LIMITS.source), source_url: fit(l.source_url, LIMITS.url), license: LICENSES.indexOf(l.license) >= 0 ? l.license : '', consent: '', collector: fit(l.collector, LIMITS.collector),
+    status: 'draft', reviewed_by: '', bulk: '', bulkLang: 'en' };
 }
 function draftOf() { return V.draft || (V.draft = newDraft()); }
 // întoarce {item, trErrors}: câmpurile ciornei, în forma unei intrări (fără câmpuri goale)
@@ -166,8 +166,10 @@ function withTranslations(e, d) {
   return e;
 }
 function remember(d) {
-  S.last = { type: d.type, lang: d.lang.trim(), region: d.region.trim(), county: d.county, source: d.source.trim(), source_url: d.source_url.trim(), license: d.license, consent: d.consent, collector: d.collector.trim(), status: d.status, reviewed_by: d.reviewed_by.trim() };
+  S.last = { type: d.type, lang: d.lang.trim(), region: d.region.trim(), county: d.county, source: d.source.trim(), source_url: d.source_url.trim(), license: d.license, consent: '', collector: d.collector.trim(), status: 'draft', reviewed_by: '' };
 }
+// altă filă poate fi scris între timp: pornim mereu de la ce e salvat acum
+function refresh() { S.own = loadState().own; reindex(); }
 // intrările puse deja în S.own în operația curentă (fresh: {id: true}); dacă browserul nu le poate păstra, ies din listă
 function commit(fresh) {
   if (saveNow()) return true;
@@ -175,6 +177,7 @@ function commit(fresh) {
   return false;
 }
 function addOwn(e) {
+  refresh();
   if (S.own.length >= LIMITS.own) { flash(cur.L.f('a_full', LIMITS.own)); return null; }
   var o = canonicalItem(e);
   o.id = uniqueId(o.lang, o.text, TAKEN);
@@ -394,6 +397,7 @@ function doAdd(force) {
   flash(L.f('a_added', S.own.length));
 }
 function bulkAdd() {
+  refresh();
   var L = cur.L, d = draftOf(), raw = String(d.bulk).split('\n'), p = parsePaste(d.bulk), added = 0, skipped = 0, lines = [], seen = dict(), fresh = dict(), keep = dict(), tcode = d.bulkLang.trim();
   p.errors.forEach(function (x) {
     skipped++;
@@ -442,6 +446,7 @@ function ownList(L) {
         type: 'button', class: 'btn', id: 'gr-rm-' + o.id, 'aria-label': sure ? null : L.f('a_remove_l', o.id), text: sure ? L.t('a_remove_sure') : L.t('a_remove'),
         onclick: function () {
           if (!sure) { V.confirm = 'rm:' + o.id; V.focus = 'gr-rm-' + o.id; render(); return; }
+          refresh();
           S.own = S.own.filter(function (x) { return x.id !== o.id; });
           saveNow(); reindex(); V.confirm = ''; V.focus = 'gr-own-h'; render(); flash(L.t('a_removed'));
         }
@@ -454,7 +459,7 @@ function ownList(L) {
     type: 'button', class: 'btn', id: 'gr-clear', text: all ? L.f('a_clear_sure', S.own.length) : L.t('a_clear_all'),
     onclick: function () {
       if (!all) { V.confirm = 'all'; V.focus = 'gr-clear'; render(); return; }
-      S.own = []; saveNow(); reindex(); V.confirm = ''; V.focus = 'gr-own-h'; render(); flash(L.t('a_cleared'));
+      refresh(); S.own = []; saveNow(); reindex(); V.confirm = ''; V.focus = 'gr-own-h'; render(); flash(L.t('a_cleared'));
     }
   }));
   return box;
@@ -519,6 +524,7 @@ function panelAdd(L) {
 
 /* ---------- Export, import, duplicate ---------- */
 function importText(text) {
+  refresh();
   var L = cur.L, r = parseBundle(text), lines = [], added = 0, skipped = 0, full = false, fresh = dict();
   if (r.errors.length && r.errors[0].index === 0) {
     var c = r.errors[0].codes[0];
@@ -641,6 +647,7 @@ function boot() {
   buildBase();
   S = loadState();
   reindex();
+  window.addEventListener('storage', function (ev) { if (ev.key === STORE_KEY) { refresh(); if (cur.el) render(); } });
 }
 function mount(el, lang) {
   cur.el = el; cur.lang = lang; cur.L = makeL(lang);
